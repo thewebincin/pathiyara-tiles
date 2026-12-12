@@ -1,0 +1,9 @@
+data/enquiries.json
+WhatsApp Video 2026-12-10 at 7.12.49 PMd.mp4
+__pycache__/
+*.py[cod]
+.env
+.env.*
+.firebase/
+serviceAccount*.json
+*-service-account*.json

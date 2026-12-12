@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — Pathiyara Tiles &amp; Sanitaries</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand-lockup" aria-label="Pathiyara Tiles & Sanitaries Home">
+        <svg class="brand-mark" viewBox="0 0 44 52" fill="none" aria-hidden="true">
+          <polygon points="2,2 18,11 2,20" fill="#1D4E7A" /><polygon points="20,12 36,21 20,30" fill="#2E758C" />
+          <polygon points="2,22 18,31 2,40" fill="#4BA38A" /><polygon points="18,11 2,20 18,29" fill="#286688" />
+          <polygon points="2,42 18,33 18,50" fill="#63BE99" /><polygon points="20,31 36,22 20,13" fill="#3B8E8C" opacity="0.85" />
+        </svg>
+        <div class="brand-wordmark"><span class="brand-name">PATHIYARA</span><span class="brand-sub">TILES &amp; SANITARIES</span></div>
+      </a>
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="./index.html">Home</a>
+        <a href="./videos.html">Showroom Videos</a>
+        <a href="./catalogues.html">Catalogues</a>
+        <a href="./bathware.html">Bathware &amp; Sinks</a>
+        <a href="./spaces.html">Tile Guide</a>
+        <a href="./contact.html" class="is-current">Contact Us</a>
+      </nav>
+      <div class="header-actions">
+        <a href="tel:+919188549337" class="btn btn-outline btn-sm">+91 91885 49337</a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDrawer"><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <nav aria-label="Mobile Navigation">
+        <a href="./index.html">Home</a><a href="./videos.html">Showroom Videos</a><a href="./catalogues.html">Catalogues</a>
+        <a href="./bathware.html">Bathware &amp; Sinks</a><a href="./spaces.html">Tile Guide</a><a href="./contact.html">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <p class="eyebrow">Since 2001 · 25 Years of Trust</p>
+        <h1 class="section-title">Contact Pathiyara Tiles &amp; Sanitaries</h1>
+        <p class="section-desc">
+          Visit our showrooms at Opposite Hotel Savera Park, Urakam or Perumbillissery, Thrissur 680561—or send an enquiry below.
+        </p>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact-section">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <figure class="story-frame" style="margin-bottom: 1.75rem;">
+            <img src="./assets/showroom.jpg" alt="Pathiyara Tiles & Sanitaries showroom exterior" />
+            <figcaption>Pathiyara Tiles &amp; Sanitaries — Urakam, Thrissur</figcaption>
+          </figure>
+          <dl class="contact-details">
+            <div><dt>Urakam Showroom</dt><dd>Opposite Hotel Savera Park, Urakam, Thrissur, Kerala</dd></div>
+            <div><dt>Perumbillissery Showroom</dt><dd>Perumbillissery, Thrissur 680561, Kerala</dd></div>
+            <div><dt>Phone &amp; Email</dt><dd><a href="tel:+919188549337">+91 91885 49337</a> · <a href="mailto:pathiyara123@gmail.com">pathiyara123@gmail.com</a></dd></div>
+            <div><dt>Heritage</dt><dd>Since 2001 · 25 Years of Trust</dd></div>
+            <div><dt>GSTIN / UIN</dt><dd>32BZCPS0826G1ZM (State: Kerala, Code: 32)</dd></div>
+          </dl>
+
+          <div class="gstin-card">
+            <div>
+              <span class="eyebrow" style="margin-bottom:0.2rem;">GST Registration</span>
+              <strong>Pathiyara Tiles and Sanitaries</strong>
+              <p style="margin:0.2rem 0 0;font-size:0.84rem;color:var(--ink-muted);">GSTIN/UIN: 32BZCPS0826G1ZM</p>
+            </div>
+            <a href="./assets/gstin.jpg" target="_blank" rel="noopener" title="View GSTIN Document">
+              <img src="./assets/gstin.jpg" alt="Pathiyara Tiles and Sanitaries GSTIN Document" loading="lazy" />
+            </a>
+          </div>
+        </div>
+
+        <form id="enquiryForm" class="enquiry-form" novalidate>
+          <div class="form-row two-col">
+            <div class="field"><label for="inqName">Full Name</label><input id="inqName" name="name" type="text" required placeholder="e.g. Arjun Menon" autocomplete="name" /></div>
+            <div class="field"><label for="inqPhone">Phone Number</label><input id="inqPhone" name="phone" type="tel" required placeholder="+91 98XXX XXXXX" autocomplete="tel" /></div>
+          </div>
+          <div class="form-row two-col">
+            <div class="field"><label for="inqEmail">Email Address</label><input id="inqEmail" name="email" type="email" required placeholder="name@studio.com" autocomplete="email" /></div>
+            <div class="field"><label for="inqSelection">Selected Catalogue / Service</label><select id="inqSelection" name="selection" required></select></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="inqMessage">Project Details / Message</label><textarea id="inqMessage" name="message" rows="5" required placeholder="Share your space type, approximate area, or preferred showroom…"></textarea></div>
+          </div>
+          <div class="form-footer">
+            <button type="submit" class="btn btn-primary" id="submitEnquiryBtn">Submit Enquiry</button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+
+      <div class="container">
+        <div class="map-wrap">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d62789.23177810287!2d76.1866357681477!3d10.395582990287442!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba7f139771db4ef%3A0xa94c5315964f8229!2sPATHIYARA%20TILES%20%26%20SANITARIES!5e0!3m2!1sen!2sin!4v1797011709857!5m2!1sen!2sin"
+            title="Pathiyara Tiles & Sanitaries Google Map Location"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="./index.html" class="brand-lockup" style="margin-bottom:0.9rem;">
+            <svg class="brand-mark" viewBox="0 0 44 52" fill="none" aria-hidden="true">
+              <polygon points="2,2 18,11 2,20" fill="#1D4E7A" /><polygon points="20,12 36,21 20,30" fill="#2E758C" />
+              <polygon points="2,22 18,31 2,40" fill="#4BA38A" /><polygon points="2,42 18,33 18,50" fill="#63BE99" />
+            </svg>
+            <div class="brand-wordmark"><span class="brand-name">PATHIYARA</span><span class="brand-sub">TILES &amp; SANITARIES · SINCE 2001</span></div>
+          </a>
+          <p style="margin:0;max-width:340px;font-size:0.86rem;color:var(--ink-muted);">25 Years of Trust in architectural tiles, sanitaryware, and kitchen systems across Thrissur.</p>
+        </div>
+        <div>
+          <h3 class="footer-col-title">Showrooms &amp; Contact</h3>
+          <div class="footer-col-list">
+            <span>Opp. Hotel Savera Park, Urakam, Thrissur</span><span>Perumbillissery, Thrissur 680561, Kerala</span>
+            <a href="tel:+919188549337">+91 91885 49337</a><a href="mailto:pathiyara123@gmail.com">pathiyara123@gmail.com</a>
+          </div>
+        </div>
+        <div>
+          <h3 class="footer-col-title">Explore</h3>
+          <div class="footer-col-list">
+            <a href="./videos.html">Showroom Videos (11)</a><a href="./catalogues.html">Brand Catalogues (12)</a>
+            <a href="./bathware.html">Bathware &amp; Sinks</a><a href="./spaces.html">Tile Buying Guide</a><a href="./contact.html">Contact Us &amp; Map</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Pathiyara Tiles and Sanitaries · GSTIN/UIN: 32BZCPS0826G1ZM (Kerala, Code: 32)</span><span>Since 2001 · 25 Years of Trust</span>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics-compat.js"></script>
+  <script defer src="./js/firebase-config.js"></script>
+  <script defer src="./js/firebase.js"></script>
+  <script defer src="./js/data.js"></script>
+  <script defer src="./js/app.js"></script>
+  <script defer src="./js/chatbot.js"></script>
+</body>
+</html>

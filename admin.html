@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin Dashboard — Pathiyara Tiles &amp; Sanitaries</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./admin.css" />
+</head>
+<body class="admin-page">
+  <header class="admin-header">
+    <a class="brand-lockup" href="./index.html" aria-label="Pathiyara home">
+      <span class="admin-brand-mark" aria-hidden="true">P</span>
+      <span class="brand-wordmark"><span class="brand-name">PATHIYARA</span><span class="brand-sub">ADMIN CONSOLE</span></span>
+    </a>
+    <a class="admin-home-link" href="./index.html">View website</a>
+  </header>
+
+  <main class="admin-main">
+    <section class="admin-intro">
+      <p class="eyebrow">Private workspace</p>
+      <h1>Showroom Dashboard</h1>
+      <p>Live enquiries and anonymous site activity.</p>
+    </section>
+
+    <section id="firebaseSetupNotice" class="admin-notice" role="status" hidden>
+      <h2>Firebase setup required</h2>
+      <p id="firebaseSetupMessage">Add your Firebase Web App config and deploy the Firestore rules to enable the dashboard.</p>
+      <a href="./FIREBASE_SETUP.md">Setup instructions</a>
+    </section>
+
+    <section id="adminLoginSection" class="admin-login-card">
+      <h2>Administrator sign in</h2>
+      <p>Only the authorized, verified admin account can view customer enquiries.</p>
+      <form id="adminLoginForm">
+        <label for="adminEmail">Email address</label>
+        <input id="adminEmail" name="email" type="email" autocomplete="username" required />
+        <label for="adminPassword">Password</label>
+        <input id="adminPassword" name="password" type="password" autocomplete="current-password" required />
+        <button id="adminPasswordReset" class="admin-password-reset" type="button">Forgot password?</button>
+        <button class="btn btn-primary" type="submit">Sign in securely</button>
+        <p id="adminLoginStatus" class="admin-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="adminDashboard" hidden>
+      <div class="admin-dashboard-heading">
+        <div>
+          <p class="eyebrow">Realtime overview</p>
+          <h2>Welcome, <span id="adminSignedInEmail"></span></h2>
+          <p id="adminLiveStatus" class="admin-live-status">Connecting to live data…</p>
+        </div>
+        <button id="adminSignOut" class="btn btn-outline" type="button">Sign out</button>
+      </div>
+
+      <div class="admin-metrics">
+        <article class="admin-metric"><span>Total enquiries</span><strong id="metricTotalEnquiries">—</strong></article>
+        <article class="admin-metric"><span>Needs follow-up</span><strong id="metricOpenEnquiries">—</strong></article>
+        <article class="admin-metric"><span>Page views · 7 days</span><strong id="metricPageViews">—</strong></article>
+        <article class="admin-metric"><span>Video plays · 7 days</span><strong id="metricVideoPlays">—</strong></article>
+      </div>
+
+      <section class="admin-panel">
+        <div class="admin-panel-heading">
+          <div><p class="eyebrow">Last seven days</p><h2>Activity</h2></div>
+          <div class="admin-chart-legend"><span>Page views</span><span>Enquiries</span></div>
+        </div>
+        <div id="adminActivityChart" class="admin-chart" aria-label="Daily page views and enquiries for the last seven days"></div>
+      </section>
+
+      <section class="admin-panel">
+        <div class="admin-panel-heading">
+          <div><p class="eyebrow">Customer requests</p><h2>Recent enquiries</h2></div>
+          <label class="admin-filter-label" for="enquiryStatusFilter">Filter
+            <select id="enquiryStatusFilter">
+              <option value="all">All statuses</option>
+              <option value="new">New</option>
+              <option value="contacted">Contacted</option>
+              <option value="qualified">Qualified</option>
+              <option value="closed">Closed</option>
+            </select>
+          </label>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Received</th><th>Customer</th><th>Contact</th><th>Request</th><th>Message</th><th>Status</th></tr></thead>
+            <tbody id="enquiriesTableBody"><tr><td colspan="6">Waiting for Firebase data…</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script defer src="./js/firebase-config.js"></script>
+  <script defer src="./js/firebase.js"></script>
+  <script defer src="./admin.js"></script>
+</body>
+</html>
