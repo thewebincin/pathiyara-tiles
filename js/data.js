@@ -82,6 +82,14 @@ const VIDEOS = [
       'Separate wet and dry bathroom zones with custom-measured glass shower partitions, rose-gold & chrome Kerovit faucets, and live bathtub displays.',
   },
   {
+    id: 'viora-bathroom-makeover',
+    title: 'Bathroom Makeover ft. Viora Matte & Coloured WCs',
+    category: 'Bathroom & Bathware',
+    file: 'WhatsApp Video 2026-12-10 at 7.12.49 PMd-compressed.mp4',
+    summary:
+      'Eco-friendly Viora matte-finish table-top basins and coloured single-piece WCs on display at Pathiyara.',
+  },
+  {
     id: 'viora-vanity-display',
     title: 'Your Space. Your Statement — Vanity & Basin Studio',
     category: 'Bathroom & Bathware',

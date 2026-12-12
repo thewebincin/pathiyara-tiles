@@ -9,7 +9,8 @@ function assetUrl(path) {
 
 function mediaUrl(folder, filename) {
   const encodedFilename = encodeURIComponent(filename);
-  const isLocalApiServer = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+  const isLocalApiServer = ['localhost', '127.0.0.1'].includes(window.location.hostname)
+    && window.location.port === '8000';
   const path = window.location.protocol === 'file:' || !isLocalApiServer
     ? encodedFilename
     : `./${folder}/${encodedFilename}`;
@@ -69,6 +70,7 @@ function initMotionSystem() {
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const ratio = docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0;
       progressBar.style.transform = `scaleX(${ratio})`;
+      document.body.classList.toggle('has-scrolled', y > 100);
 
       if (header) header.classList.toggle('is-scrolled', y > 24);
       topBtn.classList.toggle('is-visible', y > 420);
@@ -188,7 +190,7 @@ function renderVideos(category = 'All', limit = null) {
 
     card.innerHTML = `
       <div class="video-player-wrap">
-        <video controls preload="none" playsinline poster="${assetUrl('./assets/showroom.jpg')}">
+        <video controls preload="metadata" playsinline>
           <source src="${src}" type="video/mp4" />
           Your browser does not support HTML5 video.
         </video>
@@ -225,6 +227,13 @@ function renderVideos(category = 'All', limit = null) {
 function initVideos() {
   const grid = $('#videosGrid');
   if (!grid) return;
+  if (window.location.protocol === 'file:') {
+    const notice = document.createElement('p');
+    notice.className = 'video-error-message';
+    notice.setAttribute('role', 'note');
+    notice.textContent = 'For video playback, open this site over HTTP, such as with VS Code Live Server.';
+    grid.before(notice);
+  }
   const limit = grid.dataset.limit ? Number(grid.dataset.limit) : null;
   renderVideos('All', limit);
 

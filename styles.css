@@ -670,7 +670,7 @@ a {
   font-weight: 700;
   line-height: 1;
   text-decoration: none;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: width 0.28s var(--ease), height 0.28s var(--ease), min-height 0.28s var(--ease), gap 0.28s var(--ease), padding 0.28s var(--ease), transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .whatsapp-float svg {
@@ -1511,7 +1511,7 @@ a {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: background 0.3s var(--ease), border-color 0.3s var(--ease), transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+  transition: width 0.28s var(--ease), height 0.28s var(--ease), gap 0.28s var(--ease), padding 0.28s var(--ease), background 0.3s var(--ease), border-color 0.3s var(--ease), transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
 }
 
 .chatbot-fab:hover {
@@ -1519,6 +1519,29 @@ a {
   border-color: var(--accent-dark);
   transform: translateY(-3px);
   box-shadow: 0 16px 34px rgba(28, 27, 25, 0.27);
+}
+
+body.has-scrolled .whatsapp-float,
+body.has-scrolled .chatbot-fab {
+  width: var(--floating-control-size);
+  height: var(--floating-control-size);
+  min-height: var(--floating-control-size);
+  justify-content: center;
+  gap: 0;
+  padding: 0;
+}
+
+body.has-scrolled .whatsapp-float span,
+body.has-scrolled .chatbot-fab span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
 }
 
 .chatbot-panel[hidden] {

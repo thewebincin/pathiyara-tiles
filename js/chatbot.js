@@ -108,6 +108,54 @@ function createChatbotUI() {
     return msg;
   }
 
+  function getOfflineAnswer(question) {
+    const text = question.toLowerCase();
+    const info = window.PATHIYARA_DATA && window.PATHIYARA_DATA.SHOWROOM_INFO;
+    const phone = info ? info.phone : '+91 91885 49337';
+    const contactLink = { label: 'Contact Us', href: './contact.html' };
+
+    if (/address|location|where|phone|call|contact/.test(text)) {
+      return {
+        reply: `Our showrooms are at ${info ? info.urakamAddress : 'Urakam, Thrissur'} and ${info ? info.perumbillisseryAddress : 'Perumbillissery, Thrissur'}. Call us at ${phone}.`,
+        links: [contactLink],
+      };
+    }
+    if (/video|tour|mockup|reel|watch/.test(text)) {
+      return {
+        reply: 'Browse the showroom tours, product demonstrations, bathroom projects, and tile showcases on our videos page.',
+        links: [{ label: 'Showroom Videos', href: './videos.html' }],
+      };
+    }
+    if (/catalog|brochure|pdf/.test(text)) {
+      return {
+        reply: 'Our catalogue library includes 12 brand catalogues for tiles, bathware, and kitchen systems.',
+        links: [{ label: 'Browse Catalogues', href: './catalogues.html' }],
+      };
+    }
+    if (/gst|tax|emi|finance/.test(text)) {
+      return {
+        reply: `Our GSTIN is ${info ? info.gstin : '32BZCPS0826G1ZM'}. Bajaj Finserv EMI options are available; contact the showroom for current terms.`,
+        links: [contactLink],
+      };
+    }
+    if (/kitchen|sink|hob|chimney/.test(text)) {
+      return {
+        reply: 'Our kitchen range includes Faber and Franke sinks and kitchen systems. Contact the showroom for current models and availability.',
+        links: [{ label: 'Bathware & Kitchen Sinks', href: './bathware.html' }, contactLink],
+      };
+    }
+    if (/bath|shower|epoxy|grout|tile|floor|wall/.test(text)) {
+      return {
+        reply: 'For wet areas, consider low-porosity vitrified tiles with an anti-skid or matte finish, and use suitable grout for the installation. Our team can help choose for your space.',
+        links: [{ label: 'Tile Buying Guide', href: './spaces.html' }, contactLink],
+      };
+    }
+    return {
+      reply: `I can help with showroom locations, videos, catalogues, kitchen systems, and tile guidance. For a tailored answer, call us at ${phone}.`,
+      links: [contactLink],
+    };
+  }
+
   async function sendQuestion(question) {
     const text = question.trim();
     if (!text) return;
@@ -119,25 +167,46 @@ function createChatbotUI() {
     typingEl.style.opacity = '0.65';
 
     try {
-      const res = await fetch('./api/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: text, history: history.slice(-6) }),
-      });
+      const localHosts = ['localhost', '127.0.0.1'];
+      const localPreview = window.location.protocol === 'file:'
+        || localHosts.includes(window.location.hostname);
+      const endpoint = window.PATHIYARA_CHAT_API_URL
+        || (localPreview
+          ? 'http://127.0.0.1:8000/api/chat'
+          : new URL('./api/chat', document.baseURI).href);
+      const controller = new AbortController();
+      const timeout = window.setTimeout(() => controller.abort(), 15000);
+      let res;
+      try {
+        res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: text, history: history.slice(0, -1).slice(-6) }),
+          signal: controller.signal,
+        });
+      } finally {
+        window.clearTimeout(timeout);
+      }
       const data = await res.json();
       typingEl.remove();
       if (!res.ok) throw new Error(data.detail || 'Assistant unavailable.');
-      appendMessage(data.reply, 'bot', data.links || []);
+      if (typeof data.reply !== 'string' || !data.reply.trim()) {
+        throw new Error('Assistant returned an empty reply.');
+      }
+      const links = Array.isArray(data.links)
+        ? data.links.filter((link) => (
+          link
+          && typeof link.label === 'string'
+          && typeof link.href === 'string'
+        ))
+        : [];
+      appendMessage(data.reply, 'bot', links);
       history.push({ role: 'assistant', text: data.reply });
-    } catch {
+    } catch (error) {
+      console.error('Showroom assistant request failed.', error);
       typingEl.remove();
-      appendMessage(
-        window.location.protocol === 'file:'
-          ? 'The showroom assistant needs the site server. You can still browse the local videos and catalogues, or call +91 91885 49337.'
-          : 'Unable to reach the assistant right now. Please call +91 91885 49337 or use our Contact Us page.',
-        'bot',
-        [{ label: 'Contact Us', href: './contact.html' }]
-      );
+      const offlineAnswer = getOfflineAnswer(text);
+      appendMessage(`Quick answer (offline): ${offlineAnswer.reply}`, 'bot', offlineAnswer.links);
     }
   }
 

@@ -5,6 +5,7 @@ Serves the static showroom frontend and provides a persistent enquiry API.
 from __future__ import annotations
 
 import json
+import logging
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
@@ -15,6 +16,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+logger = logging.getLogger(__name__)
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 ENQUIRIES_FILE = DATA_DIR / "enquiries.json"
@@ -228,6 +230,7 @@ def _rule_based_ai_reply(message: str, history: list[ChatMessage]) -> tuple[str,
 
 @app.post("/api/chat")
 def showroom_chat(payload: ChatRequest) -> dict:
+    import urllib.error
     import os
     import urllib.request
 
@@ -236,20 +239,49 @@ def showroom_chat(payload: ChatRequest) -> dict:
         try:
             convo = "\n".join(f"{m.role}: {m.text}" for m in payload.history[-6:])
             prompt_text = f"{SHOWROOM_SYSTEM_PROMPT}\n\nConversation:\n{convo}\nuser: {payload.message}\nassistant:"
-            req_body = json.dumps({"contents": [{"parts": [{"text": prompt_text}]}]}).encode("utf-8")
+            req_body = json.dumps({
+                "model": "gemini-4-hydrogen",
+                "input": prompt_text,
+            }).encode("utf-8")
             req = urllib.request.Request(
-                f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={api_key}",
+                "https://generativelanguage.googleapis.com/v1beta/interactions",
                 data=req_body,
-                headers={"Content-Type": "application/json"},
+                headers={
+                    "Content-Type": "application/json",
+                    "x-goog-api-key": api_key,
+                    "Api-Revision": "2026-05-20",
+                },
                 method="POST",
             )
-            with urllib.request.urlopen(req, timeout=8) as resp:
+            with urllib.request.urlopen(req, timeout=12) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
-                text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+                steps = data.get("steps", []) if isinstance(data, dict) else []
+                text = "\n".join(
+                    segment["text"]
+                    for step in steps
+                    if isinstance(step, dict) and step.get("type") == "model_output"
+                    for segment in step.get("content", [])
+                    if isinstance(segment, dict)
+                    and segment.get("type") == "text"
+                    and isinstance(segment.get("text"), str)
+                ).strip()
+                if not text:
+                    raise ValueError("Gemini returned no text.")
                 _, links = _rule_based_ai_reply(payload.message, payload.history)
                 return {"reply": text, "links": links, "mode": "gemini-ai"}
-        except Exception:
-            pass
+        except (
+            urllib.error.URLError,
+            TimeoutError,
+            json.JSONDecodeError,
+            KeyError,
+            IndexError,
+            TypeError,
+            ValueError,
+        ) as error:
+            logger.warning(
+                "Gemini request failed; using showroom answers (%s).",
+                type(error).__name__,
+            )
 
     reply, links = _rule_based_ai_reply(payload.message, payload.history)
     return {"reply": reply, "links": links, "mode": "showroom-ai"}
