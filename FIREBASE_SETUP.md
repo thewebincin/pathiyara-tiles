@@ -13,6 +13,8 @@ In Firebase Console, open **Project settings → General → Your apps**. Regist
 3. Create a **Cloud Firestore** database.
 4. Deploy the included security rules so only the verified admin account can read enquiry and analytics data.
 
+The public enquiry form writes new records to Firestore. Test it with a real submission after deploying the rules; successful submissions show a reference, while failed submissions display an error and should be checked in the browser console and Firebase Console.
+
 ## 3. Deploy
 
 Serve this project over HTTP(S), not by opening an HTML file with Ctrl+O. Firebase features and reliable video streaming need a hosted origin. With the Firebase CLI installed and the correct project selected, deploy with:
