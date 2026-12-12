@@ -82,15 +82,15 @@
 
         <form id="enquiryForm" class="enquiry-form" novalidate>
           <div class="form-row two-col">
-            <div class="field"><label for="inqName">Full Name</label><input id="inqName" name="name" type="text" required placeholder="e.g. Arjun Menon" autocomplete="name" /></div>
-            <div class="field"><label for="inqPhone">Phone Number</label><input id="inqPhone" name="phone" type="tel" required placeholder="+91 98XXX XXXXX" autocomplete="tel" /></div>
+            <div class="field"><label for="inqName">Full Name</label><input id="inqName" name="name" type="text" required minlength="2" maxlength="120" placeholder="e.g. Arjun Menon" autocomplete="name" /></div>
+            <div class="field"><label for="inqPhone">Phone Number</label><input id="inqPhone" name="phone" type="tel" required minlength="6" maxlength="40" placeholder="+91 98XXX XXXXX" autocomplete="tel" /></div>
           </div>
           <div class="form-row two-col">
-            <div class="field"><label for="inqEmail">Email Address</label><input id="inqEmail" name="email" type="email" required placeholder="name@studio.com" autocomplete="email" /></div>
+            <div class="field"><label for="inqEmail">Email Address</label><input id="inqEmail" name="email" type="email" required maxlength="160" placeholder="name@studio.com" autocomplete="email" /></div>
             <div class="field"><label for="inqSelection">Selected Catalogue / Service</label><select id="inqSelection" name="selection" required></select></div>
           </div>
           <div class="form-row">
-            <div class="field"><label for="inqMessage">Project Details / Message</label><textarea id="inqMessage" name="message" rows="5" required placeholder="Share your space type, approximate area, or preferred showroom…"></textarea></div>
+            <div class="field"><label for="inqMessage">Project Details / Message</label><textarea id="inqMessage" name="message" rows="5" required minlength="5" maxlength="2000" placeholder="Share your space type, approximate area, or preferred showroom…"></textarea></div>
           </div>
           <div class="form-footer">
             <button type="submit" class="btn btn-primary" id="submitEnquiryBtn">Submit Enquiry</button>
