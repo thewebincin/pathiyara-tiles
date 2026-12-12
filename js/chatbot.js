@@ -96,7 +96,10 @@ function createChatbotUI() {
       linkRow.className = 'chat-links';
       links.forEach((l) => {
         const a = document.createElement('a');
-        a.href = l.href;
+        const href = l.href.startsWith('/') && !l.href.startsWith('//')
+          ? l.href.slice(1)
+          : l.href;
+        a.href = new URL(href, document.baseURI).href;
         a.textContent = l.label;
         linkRow.appendChild(a);
       });

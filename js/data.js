@@ -312,5 +312,6 @@ const BUYING_GUIDES = [
   },
 ];
 
+window.PATHIYARA_CHAT_API_URL = 'https://pathiyara-tiles.onrender.com/api/chat';
 window.PATHIYARA_DATA = { SHOWROOM_INFO, VIDEOS, CATALOGUES, BUYING_GUIDES };
 })();
