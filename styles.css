@@ -116,6 +116,7 @@ a {
 .preloader-inner .brand-mark {
   width: 34px;
   height: 40px;
+  object-fit: contain;
 }
 
 .preloader-text {
@@ -167,6 +168,14 @@ a {
 .brand-mark {
   width: 28px;
   height: 33px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.brand-logo {
+  display: block;
+  width: 180px;
+  height: auto;
   flex-shrink: 0;
 }
 
