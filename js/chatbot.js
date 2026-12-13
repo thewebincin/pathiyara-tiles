@@ -166,7 +166,10 @@ function createChatbotUI() {
     history.push({ role: 'user', text });
     input.value = '';
 
-    const typingEl = appendMessage('Thinking…', 'bot');
+    const typingEl = appendMessage(
+      'Connecting to the showroom assistant… The free service may take up to a minute to wake up.',
+      'bot'
+    );
     typingEl.style.opacity = '0.65';
 
     try {
@@ -178,7 +181,7 @@ function createChatbotUI() {
           ? 'http://127.0.0.1:8000/api/chat'
           : new URL('./api/chat', document.baseURI).href);
       const controller = new AbortController();
-      const timeout = window.setTimeout(() => controller.abort(), 15000);
+      const timeout = window.setTimeout(() => controller.abort(), 90000);
       let res;
       try {
         res = await fetch(endpoint, {
@@ -203,7 +206,10 @@ function createChatbotUI() {
           && typeof link.href === 'string'
         ))
         : [];
-      appendMessage(data.reply, 'bot', links);
+      const reply = data.mode === 'showroom-ai'
+        ? `Quick showroom answer (Gemini is temporarily unavailable): ${data.reply}`
+        : data.reply;
+      appendMessage(reply, 'bot', links);
       history.push({ role: 'assistant', text: data.reply });
     } catch (error) {
       console.error('Showroom assistant request failed.', error);
