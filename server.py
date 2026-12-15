@@ -133,8 +133,8 @@ def _rule_based_ai_reply(message: str, history: list[ChatMessage]) -> tuple[str,
         return (
             "Hello! Welcome to Pathiyara Tiles & Sanitaries (Since 2001 — 25 Years of Trust). "
             "I can help you choose tiles, marbles, sanitaryware, bath fittings, kitchen sinks, or modular solutions, "
-            "share our 12 PDF catalogues, or book a showroom visit in Urakam or Perumbillissery. What space are you planning?",
-            [{"label": "Watch Showroom Videos", "href": "/videos.html"}, {"label": "Browse 12 Catalogues", "href": "/catalogues.html"}],
+            "share our 18 PDF catalogues, or book a showroom visit in Urakam or Perumbillissery. What space are you planning?",
+            [{"label": "Watch Showroom Videos", "href": "/videos.html"}, {"label": "Browse 18 Catalogues", "href": "/catalogues.html"}],
         )
 
     if any(k in q for k in ["gst", "gstin", "uin", "tax", "company", "registered", "since", "2001", "25"]):
@@ -193,9 +193,9 @@ def _rule_based_ai_reply(message: str, history: list[ChatMessage]) -> tuple[str,
 
     if any(k in q for k in ["catalogue", "catalog", "pdf", "download", "brochure"]):
         responses.append(
-            "All 12 official PDF catalogues (Kajaria, Luxora-Dora, Dora, Anjani Tek, Simpolo, CERA, Kerovit, Faber, Franke) are ready to view or download."
+            "All 18 PDF catalogues, including the new Anjani and Oasis tile collections, are ready to view or download."
         )
-        links.append({"label": "Open 12 Catalogues", "href": "/catalogues.html"})
+        links.append({"label": "Open 18 Catalogues", "href": "/catalogues.html"})
 
     if any(k in q for k in ["price", "cost", "rate", "quote", "enquir", "sample", "visit"]):
         responses.append(
@@ -207,9 +207,9 @@ def _rule_based_ai_reply(message: str, history: list[ChatMessage]) -> tuple[str,
         # Context-aware follow-up
         if "bathroom" in prev_context or "tile" in prev_context:
             responses.append(
-                "Would you like to view our 12 official PDF catalogues, watch our live bathroom mockup videos, or speak with our Thrissur showroom team at +91 91885 49337?"
+                "Would you like to view our 18 PDF catalogues, watch our live bathroom mockup videos, or speak with our Thrissur showroom team at +91 91885 49337?"
             )
-            links = [{"label": "Catalogues (12)", "href": "/catalogues.html"}, {"label": "Videos (12)", "href": "/videos.html"}, {"label": "Contact Us", "href": "/contact.html"}]
+            links = [{"label": "Catalogues (18)", "href": "/catalogues.html"}, {"label": "Videos (12)", "href": "/videos.html"}, {"label": "Contact Us", "href": "/contact.html"}]
         else:
             responses.append(
                 "At Pathiyara Tiles & Sanitaries (Since 2001), everything for your dream home is under one roof: Tiles, Marbles, Sanitaries, "

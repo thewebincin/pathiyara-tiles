@@ -131,7 +131,7 @@ function createChatbotUI() {
     }
     if (/catalog|brochure|pdf/.test(text)) {
       return {
-        reply: 'Our catalogue library includes 12 brand catalogues for tiles, bathware, and kitchen systems.',
+        reply: 'Our catalogue library includes 18 brand catalogues for tiles, bathware, and kitchen systems.',
         links: [{ label: 'Browse Catalogues', href: './catalogues.html' }],
       };
     }

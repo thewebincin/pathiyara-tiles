@@ -1,6 +1,6 @@
 /**
  * Pathiyara Tiles & Sanitaries — Complete Showroom Data
- * Sourced directly from the project's videos, images, GSTIN document, and 12 PDF catalogues.
+ * Sourced directly from the project's videos, images, GSTIN document, and 18 PDF catalogues.
  */
 (() => {
 const SHOWROOM_INFO = {
@@ -271,6 +271,78 @@ const CATALOGUES = [
     preview: './assets/divisions/franke-sink-catalogue-w-e-f-1st-may-mrp.jpg',
     file: 'Franke Sink Catalogue w.e.f 1st May MRP .pdf',
     summary: 'Swiss-engineered Franke kitchen sinks, taps, waste management systems, and Fragranite / Tectonite surfaces.',
+  },
+  {
+    id: 'anjani-new-collection-2025',
+    title: 'Anjani New Collection — December 2025',
+    brand: 'Anjani',
+    division: 'Tiles & Slabs',
+    pages: null,
+    sizeMb: '26.1 MB',
+    format: 'New Tile Collection · December 2025',
+    cover: './assets/catalogues/anjani-tek-new-gvt-catalogue-1.jpg',
+    file: 'ANJANI NEW COLLECTION DEC_2025.pdf',
+    summary: 'Explore Anjani’s new tile collection released in December 2025.',
+  },
+  {
+    id: 'matt-600x1200',
+    title: 'Matt Collection — 600×1200 mm',
+    brand: 'Tile Collection',
+    division: 'Tiles & Slabs',
+    pages: null,
+    sizeMb: '56.0 MB',
+    format: 'Matt Finish · 600 × 1200 mm',
+    cover: './assets/catalogues/kajaria-swift-09-2024.jpg',
+    file: 'Matt_600X1200mm.pdf',
+    summary: 'Matt-finish tile designs in a 600 × 1200 mm format.',
+  },
+  {
+    id: 'oasis-spectrum-600x1200',
+    title: 'Oasis Spectrum Series — 600×1200 mm',
+    brand: 'Oasis',
+    division: 'Tiles & Slabs',
+    pages: null,
+    sizeMb: '100.2 MB',
+    format: 'Spectrum Series · 600 × 1200 mm',
+    cover: './assets/catalogues/kajaria-infinity-feb-2024-1.jpg',
+    file: 'Oasis 600x1200 Spectrum Series.pdf',
+    summary: 'Oasis Spectrum Series tile designs in a 600 × 1200 mm format.',
+  },
+  {
+    id: 'oasis-mix-finish-mix-size',
+    title: 'Oasis Mix Finish & Mix Size Catalogue',
+    brand: 'Oasis',
+    division: 'Tiles & Slabs',
+    pages: null,
+    sizeMb: '30.2 MB',
+    format: 'Mixed Finishes & Sizes',
+    cover: './assets/catalogues/dora-master-gvt-foldable-600x1200-24.jpg',
+    file: 'Oasis Mix Finish & Mix Size Catalogue Oct 23.pdf',
+    summary: 'Oasis tile catalogue featuring a mix of finishes and sizes.',
+  },
+  {
+    id: 'special-color-600x1200',
+    title: 'Special Color Collection — 600×1200 mm',
+    brand: 'Tile Collection',
+    division: 'Tiles & Slabs',
+    pages: null,
+    sizeMb: '21.0 MB',
+    format: 'Special Color Series · 600 × 1200 mm',
+    cover: './assets/catalogues/anjani-tek-new-gvt-catalogue-1.jpg',
+    file: 'Special color_600X1200mm.pdf',
+    summary: 'Special color tile designs in a 600 × 1200 mm format.',
+  },
+  {
+    id: 'sinker-collection',
+    title: 'Sinker Tile Collection',
+    brand: 'Tile Collection',
+    division: 'Tiles & Slabs',
+    pages: null,
+    sizeMb: '79.2 MB',
+    format: 'Sinker Series · Tile Catalogue',
+    cover: './assets/catalogues/1200x1800-mm-with-360-view.jpg',
+    file: 'sinker.pdf',
+    summary: 'Browse the Sinker tile collection catalogue.',
   },
 ];
 

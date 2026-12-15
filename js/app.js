@@ -250,7 +250,7 @@ function initVideos() {
   });
 }
 
-/* ---------- Catalogue Library (All 12 PDFs) ---------- */
+/* ---------- Catalogue Library ---------- */
 function renderCatalogues(division = 'All', limit = null) {
   const grid = $('#cataloguesGrid');
   if (!grid) return;
@@ -271,7 +271,7 @@ function renderCatalogues(division = 'All', limit = null) {
         <span class="catalogue-badge">${cat.division}</span>
       </div>
       <div class="catalogue-body">
-        <span class="catalogue-meta">${cat.brand} · ${cat.pages} Pages · ${cat.sizeMb}</span>
+        <span class="catalogue-meta">${cat.brand} · ${cat.pages ? `${cat.pages} Pages · ` : ''}${cat.sizeMb}</span>
         <h3 class="catalogue-title">${cat.title}</h3>
         <p class="catalogue-format">${cat.format}</p>
         <p class="catalogue-summary">${cat.summary}</p>
